@@ -1,19 +1,17 @@
 import random
+from Day7_modules.hangman_words import word_list
 
 
-def start_game():
-
+def start_game(word_list):
     # Generate a random word from the list
-    word_list = ["apple", "banana", "orange", "plum", "grape", "nectarine"]
-
     word = random.choice(word_list)
 
     # Generate as many blanks as there are letters in the word
-    count_blanks = lives = len(word)
+    count_blanks = len(word)
     placeholder = "_" * count_blanks
     print(placeholder)
 
-    return word, placeholder, lives
+    return word, placeholder
 
 
 def validate_guess(letter):
@@ -25,8 +23,16 @@ def validate_guess(letter):
 
 
 # Play Hangman
-word, placeholder, lives = start_game()
+word_list = word_list
+
+word, placeholder = start_game(word_list)
+
+# There are 6 steps in Hangman (head, torso, 2 arms & 2 legs)
+lives = 6
 print(f"You have {lives} lives.")
+
+# Keep track of the user's guesses
+guess_list = []
 
 while "_" in placeholder and lives > 0:
     # Ask the user to guess a letter
@@ -34,21 +40,27 @@ while "_" in placeholder and lives > 0:
 
     # Validate the guess and check it against the word
     if validate_guess(guess):
-        for i, letter in enumerate(word):
-            if letter == guess:
-                # Convert the placeholder string to a list to update it and then convert it back to string
-                placeholder_list = list(placeholder)
-                placeholder_list[i] = guess
-                placeholder = "".join(placeholder_list)
+        if guess not in guess_list:
+            guess_list.append(guess)
 
-    if guess in word:
-        print(f"\nWord: {placeholder}")
+            for i, letter in enumerate(word):
+                if letter == guess:
+                    # Convert the placeholder string to a list to update it and then convert it back to string
+                    placeholder_list = list(placeholder)
+                    placeholder_list[i] = guess
+                    placeholder = "".join(placeholder_list)
 
-    # If guess was wrong, reduce lives by 1
-    if guess not in word:
-        lives -= 1
-        if lives > 0:
-            print(f"\nLives: {lives}")
+            if guess in word:
+                print(f"\nWord: {placeholder}")
+
+            # If guess was wrong, reduce lives by 1
+            if guess not in word:
+                lives -= 1
+                if lives > 0:
+                    print(f"\nLives remaining: {lives}")
+
+        else:
+            print(f"You have already guessed {guess}. Try again.")
 
 if placeholder == word:
     print("You won!")
