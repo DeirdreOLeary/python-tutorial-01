@@ -28,3 +28,4 @@ python3 DayX.py
 5. Password generator: lists, for loops.
 6. DO NOT RUN LOCALLY: Escaping the maze: functions, while loops.
 7. Hangman: bringing Days 1-6 all together.
+8. Caesar Cipher: functions.
