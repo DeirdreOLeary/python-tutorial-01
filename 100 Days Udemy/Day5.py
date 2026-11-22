@@ -1,4 +1,4 @@
-from random import choice, randint, shuffle
+from random import choice, shuffle
 
 lowercase_letters = [chr(i) for i in range(ord("a"), ord("z") + 1)]
 uppercase_letters = [chr(i) for i in range(ord("A"), ord("Z") + 1)]
