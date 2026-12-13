@@ -30,3 +30,4 @@ python3 DayX.py
 7. Hangman: bringing Days 1-6 all together.
 8. Caesar Cipher: functions.
 9. Silent auction: dictionaries.
+10. Calculator: functions with outputs.
